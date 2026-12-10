@@ -5,7 +5,10 @@
 import os
 
 def main():
-    name = os.listdir('/input')[0]
+    names = os.listdir('/input')
+    if not names:
+        raise SystemExit("no input file in /input")
+    name = names[0]
     toks = open('/input/' + name, 'rb').read().split()
     it = iter(toks)
     t = int(next(it))
@@ -17,8 +20,11 @@ def main():
         g = bytearray(b'#' * (w * (r + 2)))
         for i in range(r):
             g[(i + 1) * w + 1:(i + 1) * w + 1 + c] = next(it)
-        s = g.index(83)
-        e = g.index(69)
+        try:
+            s = g.index(83)
+            e = g.index(69)
+        except ValueError:
+            raise SystemExit("maze is missing S or E")
         g[s] = 35
         cur = [s]
         d = 0
